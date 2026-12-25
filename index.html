@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>称号行情本</title>
 <style>
-:root{color-scheme:light;--plane:#f9f9f9;--card:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--base:#c2c2c2;--s1:#257de0;--s1soft:#9dc8f7;--rest:#9a9a9a;--sale:#f47230;--gap:#f1f1f1;--ring:rgba(11,11,11,.1);--wash:rgba(37,125,224,.09)}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--plane:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--base:#474747;--s1:#338ced;--s1soft:#1757ac;--rest:#8a8a8a;--sale:#e76624;--gap:#232323;--ring:rgba(255,255,255,.1);--wash:rgba(51,140,237,.16)}}
+:root{color-scheme:light;--plane:#f9f9f9;--card:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--base:#c2c2c2;--s1:#257de0;--s1soft:#9dc8f7;--rest:#9a9a9a;--up:#e03131;--down:#0a8567;--gap:#f1f1f1;--ring:rgba(11,11,11,.1);--wash:rgba(37,125,224,.09)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--plane:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--base:#474747;--s1:#338ced;--s1soft:#1757ac;--rest:#8a8a8a;--up:#ef5350;--down:#26a69a;--gap:#232323;--ring:rgba(255,255,255,.1);--wash:rgba(51,140,237,.16)}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--plane);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
 main{max-width:1040px;margin:0 auto;padding:28px 18px 60px}
@@ -27,10 +27,26 @@ button:hover{background:var(--wash)}
 .tile span{color:var(--ink2);font-size:13px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--ink2);margin:8px 0 4px}
 .legend i{display:inline-block;vertical-align:middle;margin-right:6px}
-.k-line{width:18px;height:2px}.k-dot{width:9px;height:9px;border-radius:50%}.k-box{width:12px;height:12px;border-radius:3px;border:1px solid var(--base)}
 svg{display:block;width:100%;overflow:visible;touch-action:pan-y}
 svg text{fill:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums}
 svg text.v{fill:var(--ink)}
+.khead{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:flex-start}
+.steps{display:flex;border:1px solid var(--base);border-radius:8px;overflow:hidden}
+.steps button{border:0;border-radius:0;min-height:36px;padding:4px 13px;font-size:14px;color:var(--ink2)}
+.steps button+button{border-left:1px solid var(--grid)}
+.steps button[aria-pressed=true]{background:var(--wash);color:var(--ink);font-weight:600}
+.steps button:focus-visible{outline-offset:-2px}
+.quote{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--ink2);margin:12px 0 5px;min-height:21px;align-content:flex-start;font-variant-numeric:tabular-nums}
+.quote b{font-weight:600;color:var(--ink);margin-left:4px}
+.quote i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:5px}
+.quote .m{font-style:normal;margin-left:4px}
+.up{color:var(--up)}.down{color:var(--down)}
+#chart{cursor:crosshair;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#chart:focus:not(:focus-visible){outline:none}
+#chart.pan{cursor:grab}#chart.pan:active{cursor:grabbing}
+.k-up{width:9px;height:12px;border:1.5px solid var(--up)}.k-down{width:9px;height:12px;background:var(--down)}
+.k-sold{width:16px;height:16px;border-radius:4px;background:var(--ink);color:var(--card);font-size:11px;line-height:16px;text-align:center;font-style:normal}
+.k-skip{width:8px;height:13px;background:var(--gap);border:1px solid var(--grid)}
 .try{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:12px 0}
 .try input{width:120px}
 .verdict{font-size:16px;margin:4px 0 12px}
@@ -53,7 +69,8 @@ summary{cursor:pointer;color:var(--ink2);font-size:14px;min-height:28px}
 #tip b{font-weight:600}
 #tip i{width:12px;height:2px;flex:none}
 #tip .d{width:8px;height:8px;border-radius:50%}
-@media (max-width:560px){main{padding:20px 12px 48px}.card{padding:14px}.tiles{grid-template-columns:1fr 1fr;gap:10px}.tile{padding:11px 13px}.tile b{font-size:19px}.row{grid-template-columns:78px 1fr 48px;gap:9px}th,td{padding:6px 4px;font-size:13px}#ur input{width:56px!important}}
+@media (max-width:960px){.quote{min-height:42px}}
+@media (max-width:560px){.quote{min-height:84px;gap:0 12px}.steps{width:100%}.steps button{flex:1;padding:4px 6px}main{padding:20px 12px 48px}.card{padding:14px}.tiles{grid-template-columns:1fr 1fr;gap:10px}.tile{padding:11px 13px}.tile b{font-size:19px}.row{grid-template-columns:78px 1fr 48px;gap:9px}th,td{padding:6px 4px;font-size:13px}#ur input{width:56px!important}}
 ul{margin:8px 0 0;padding-left:20px}li{margin:3px 0}
 </style>
 </head>
@@ -70,10 +87,11 @@ ul{margin:8px 0 0;padding-left:20px}li{margin:3px 0}
 <div class="tiles" id="tiles"></div>
 
 <section class="card">
-  <h2 id="ctitle"></h2>
-  <p class="sub">鼠标或手指划过去，看当时的价和还剩几个，键盘用左右方向键</p>
-  <div class="legend" id="clegend"></div>
+  <div class="khead"><div><h2 id="ctitle"></h2><p class="sub" id="csub"></p></div>
+  <div class="steps" id="steps" role="group" aria-label="一根 K 线多长时间"></div></div>
+  <div class="quote" id="quote" aria-live="polite"></div>
   <svg id="chart" tabindex="0" role="img"></svg>
+  <div class="legend" id="clegend"></div>
   <details><summary>用表格看每次变动</summary><div class="scroll"><table id="log"></table></div><button id="more" type="button" hidden>显示全部</button></details>
 </section>
 
@@ -128,7 +146,9 @@ ul{margin:8px 0 0;padding-left:20px}li{margin:3px 0}
   <ul>
     <li>每两三分钟记一次交易中心里最便宜的两单，价格和余量都是当时页面上显示的，我自己的挂单不算在里面。</li>
     <li>一单里少了几个，算有人买。整单不见了，可能是卖完，也可能是卖家撤了，页面上分不出来。</li>
-    <li>灰色是我没盯的时候，常见的是半夜和站点维护。</li>
+    <li>K 线画的是最便宜那一单的价，不是成交价。开盘接着上一根的收盘，最高最低是这段时间里见过的，收盘是最后一次看到的。</li>
+    <li>下面的柱子是看到被买走的个数，整单消失的没算，真实的只会更多。</li>
+    <li>没数据的时候图上直接跳过，留一道灰条，常见的是半夜和站点维护，也可能是当时没人挂。</li>
     <li>过去的价格说明不了明天，挂之前再去交易中心看一眼。</li>
   </ul>
   <p style="margin-top:14px"><button id="csv" type="button">把报价存成 CSV</button></p>
@@ -222,7 +242,91 @@ function showTip(x,y,rows){
 const hideTip=()=>{tip.hidden=true};
 const key=(c,dot)=>{const i=el('i',dot?{class:'d'}:{});i.style.background=`var(${c})`;return i};
 
-let state={name:'传说之龙',hours:0,shown:40},cursor=null;
+let state={name:'传说之龙',hours:0,shown:40,step:60,pan:0},cursor=null;
+const STEPS=[[15,'15 分'],[30,'30 分'],[60,'1 小时'],[240,'4 小时']];
+function candles(name,step){                         // 按钟点切段，隔太久没看就不接着上一根
+  const b=book(name),out=[];let p=-1,c=null;
+  for(let i=0;i<N;i++){const q=b[i];if(!q)continue;
+    const k=Math.floor(T[i]/step),near=p>=0&&T[i]-T[p]<=GAP;
+    if(!c||c.k!==k){const o=near?b[p][0]:q[0];out.push(c={k,t:k*step,o,h:o,l:o,c:o,v:0,left:0,prev:p>=0?b[p][0]:null,skip:p>=0&&!near})}
+    c.h=Math.max(c.h,q[0]);c.l=Math.min(c.l,q[0]);c.c=q[0];c.left=q[1];
+    if(near&&bought(b[p],q))c.v+=b[p][1]-q[1];
+    p=i}
+  for(const n of [5,10]){let s=0;out.forEach((x,j)=>{s+=x.c;if(j>=n)s-=out[j-n].c;x['ma'+n]=j>=n-1?s/n:null})}
+  return out;
+}
+let drag=null;
+function chart(){
+  const name=state.name,step=state.step,svg=$('chart'),W=Math.max(280,svg.clientWidth||svg.parentNode.clientWidth-36),R=52,L=2,Tp=40,PH=W<560?230:290,VT=Tp+PH+30,VH=64,HT=VT+VH+26,SK=W<560?6:12,PW=W-L-R;
+  const all=candles(name,step),from=T[startOf(state.hours)],inR=all.filter(c=>c.t+step>from);
+  const cap=Math.max(20,Math.floor((PW-SK*5)/(W<560?4:6))),room=Math.max(0,inR.length-cap);state.pan=Math.min(room,Math.max(0,state.pan));
+  const bars=inR.slice(Math.max(0,inR.length-cap-state.pan),inR.length-state.pan),n=bars.length;
+  svg.classList.toggle('pan',room>0);
+  $('ctitle').textContent=`${name}（${D.g[name]}）最低价 K 线`;
+  $('csub').textContent=`点哪根看哪根${matchMedia('(hover:hover)').matches?'，键盘用左右方向键':''}${room?'。按住往右拖，看更早的':''}`;
+  const skips=bars.filter((c,j)=>j&&c.skip).length,slot=Math.min(64,(PW-skips*SK)/n),bw=Math.max(1,Math.min(17,Math.round(slot*.66)));
+  let at0=L;bars.forEach((c,j)=>{if(j&&c.skip)at0+=SK;c.x=at0+slot/2;at0+=slot});
+  const hi=Math.max(...bars.map(c=>c.h)),lo=Math.min(...bars.map(c=>c.l)),mas=bars.flatMap(c=>[c.ma5,c.ma10]).filter(v=>v!=null);
+  let y0=Math.min(lo,...mas),y1=Math.max(hi,...mas);const pad=Math.max(1,(y1-y0)*.06);y0=Math.max(0,y0-pad);y1+=pad;
+  const y=v=>Tp+(y1-v)/(y1-y0)*PH,vm=Math.max(...bars.map(c=>c.v)),vy=v=>VT+VH-(vm?v/vm*VH:0),dir=c=>c.c>c.o?'up':c.c<c.o?'down':'rest',px=v=>Math.round(v)+.5;
+  const g=[],line=(x1,y1,x2,y2,s)=>g.push(sv('line',{x1,x2,y1,y2,style:s})),text=(x,y,s,a,o)=>g.push(sv('text',{x,y,'text-anchor':a,...o},s));
+  svg.setAttribute('viewBox',`0 0 ${W} ${HT}`);svg.setAttribute('height',HT);
+  const lastBar=bars[n-1];
+  svg.setAttribute('aria-label',`${name}最低价 K 线，${when(bars[0].t)} 到 ${when(lastBar.t)}，从 ${bars[0].o} 分到 ${lastBar.c} 分，最低 ${lo}，最高 ${hi}`);
+  bars.forEach((c,j)=>{if(j&&c.skip)g.push(sv('rect',{x:c.x-slot/2-SK+(SK>6?2:1),y:Tp,width:SK>6?SK-4:SK-2,height:VT+VH-Tp,style:'fill:var(--gap)'}))});
+  const lastY=y(lastBar.c);
+  for(const v of nice(y0,y1,5)){line(L,px(y(v)),W-R,px(y(v)),'stroke:var(--grid)');if(Math.abs(y(v)-lastY)>15)text(W-R+7,y(v)+4,num(v),'start')}
+  line(L,px(VT+VH),W-R,px(VT+VH),'stroke:var(--base)');
+  text(L+2,VT-7,vm?'看到被买走的个数':'这段时间没看到有人买','start');
+  if(vm){line(L,px(VT),W-R,px(VT),'stroke:var(--grid)');text(W-R+7,VT+4,num(vm),'start')}
+  const put=[];const tick=(c,s)=>{const x=Math.min(W-R-16,Math.max(L+18,c.x));if(put.some(p=>Math.abs(p-x)<(W<560?50:62)))return;put.push(x);line(c.x,VT+VH,c.x,VT+VH+4,'stroke:var(--base)');text(x,HT-7,s,'middle')};
+  bars.forEach((c,j)=>{if(j&&clock(c.t).D!==clock(bars[j-1].t).D)tick(c,`${clock(c.t).M}-${two(clock(c.t).D)}`)});
+  for(const m of [720,360,240,120,60])if(m>=step)bars.forEach(c=>{if(c.t%m===0&&c.t%1440)tick(c,`${two(clock(c.t).h)}:00`)});
+  for(const c of bars){const d=dir(c),X=Math.round(c.x),col=`var(--${d})`,top=y(Math.max(c.o,c.c)),bot=y(Math.min(c.o,c.c)),w=bw>1&&bw%2===0?bw-1:bw,left=X+.5-w/2;
+    if(d==='rest'){if(c.h>c.l)line(X+.5,y(c.h),X+.5,y(c.l),`stroke:${col}`);line(left,px(top),left+w,px(top),`stroke:${col};stroke-width:2`)}
+    else{line(X+.5,y(c.h),X+.5,top,`stroke:${col}`);line(X+.5,bot,X+.5,y(c.l),`stroke:${col}`);
+      const hollow=d==='up'&&w>=5;g.push(sv('rect',hollow?{x:left+.5,y:top+.5,width:w-1,height:Math.max(1,bot-top-1),style:`fill:var(--card);stroke:${col}`}:{x:left,y:top,width:w,height:Math.max(2,bot-top),style:`fill:${col}`}))}
+    if(c.v)g.push(sv('rect',{x:left,y:Math.min(vy(c.v),VT+VH-2),width:w,height:Math.max(2,VT+VH-vy(c.v)),style:`fill:${col}`}))}
+  for(const [k,col] of [['ma10','--rest'],['ma5','--s1']]){let d='';bars.forEach((c,j)=>{if(c[k]!=null)d+=`${d?'L':'M'}${c.x.toFixed(1)} ${y(c[k]).toFixed(1)}`});if(d)g.push(sv('path',{d,style:`fill:none;stroke:var(${col});stroke-width:1.5;stroke-linejoin:round`}))}
+  if(hi>lo)for(const [v,f,dy] of [[hi,c=>c.h===hi,-7],[lo,c=>c.l===lo,15]]){const c=bars.find(f);text(Math.min(W-R-14,Math.max(L+14,c.x)),y(v)+dy,num(v),'middle',{class:'v'})}
+  const flag=(Y,s,fill)=>{const G=sv('g',{});G.append(sv('rect',{x:W-R+2,y:Y-10,width:R-2,height:20,rx:4,style:`fill:${fill}`}),sv('text',{x:W-R+7,y:Y+4,style:'fill:var(--card);font-weight:600'},s));return G};
+  g.push(sv('line',{x1:L,x2:W-R,y1:px(lastY),y2:px(lastY),style:`stroke:var(--${dir(lastBar)});stroke-dasharray:3 3;opacity:.8`}),flag(lastY,num(lastBar.c),`var(--${dir(lastBar)==='rest'?'ink2':dir(lastBar)})`));
+  const cx=sv('line',{y1:Tp,y2:VT+VH,style:'stroke:var(--ink2)'}),cy=sv('line',{x1:L,x2:W-R,style:'stroke:var(--ink2)'}),cp=sv('g',{}),ct=sv('g',{}),cross=sv('g',{visibility:'hidden','pointer-events':'none'});cross.append(cx,cy,cp,ct);
+  const sold=new Map();for(const o of D.own){if(o[0]!==name||o[7]==null)continue;const t=o[6]+o[7],c=bars.find(c=>t>=c.t&&t<c.t+step);if(c)sold.set(c,[...(sold.get(c)||[]),o])}
+  for(const [c,list] of sold){const Y=Math.max(9,y(c.h)-(hi>lo&&c===bars.find(z=>z.h===hi)?28:15)),G=sv('g',{});G.append(sv('rect',{x:c.x-8,y:Y-8,width:16,height:16,rx:4,style:'fill:var(--ink);stroke:var(--card);stroke-width:2;paint-order:stroke'}),sv('text',{x:c.x,y:Y+4,'text-anchor':'middle',style:'fill:var(--card);font-size:11px'},'卖'),sv('rect',{x:c.x-13,y:Y-13,width:26,height:26,fill:'transparent'}));
+    const show=e=>showTip(e.clientX,e.clientY,[{b:'我卖掉的'},...list.slice(0,6).map(o=>({b:`${num(o[1])} 分 × ${o[2]}`,t:`${when(o[6]+o[7])}，${o[7]<1?'下一次看就没了':'挂了 '+span(o[7])}`}))]);
+    G.addEventListener('pointerenter',show);G.addEventListener('pointerdown',show);G.addEventListener('pointerleave',hideTip);g.push(G)}
+  svg.replaceChildren(...g,cross);
+  $('steps').replaceChildren(...STEPS.map(([v,s])=>{const b=el('button',{type:'button','aria-pressed':v===step,text:s});b.onclick=()=>{state.step=v;state.pan=0;cursor=null;chart();$('steps').children[STEPS.findIndex(z=>z[0]===v)].focus()};return b}));
+  const lg=[['k-up','涨'],['k-down','跌']];if(sold.size)lg.push(['k-sold','我卖掉的']);if(skips)lg.push(['k-skip','没数据，跳过了']);
+  $('clegend').replaceChildren(...lg.map(([c,t])=>el('span',{},[el('i',c==='k-sold'?{class:c,text:'卖'}:c==='k-up'&&bw<5?{class:c,style:'background:var(--up)'}:{class:c}),t])));
+
+  function quote(c){
+    const e=step>=1440?when(c.t):`${when(c.t)}～${two(clock(c.t+step).h)}:${two(clock(c.t+step).m)}`,d=c.prev==null?null:c.c-c.prev,cl=d>0?'up':d<0?'down':'',f=(k,v)=>el('span',{},[k,el('b',{text:v})]);
+    const ma=(k,s,col)=>{const i=el('i');i.style.background=`var(${col})`;return el('span',{},[i,s,el('b',{text:c[k]==null?'还不够':String(+c[k].toFixed(1))})])};
+    $('quote').replaceChildren(el('span',{text:e}),f('开',num(c.o)),f('高',num(c.h)),f('低',num(c.l)),f('收',num(c.c)),
+      el('span',{},['涨跌',d==null?el('b',{text:'没有上一根'}):el('b',{},[...(d?[el('span',{class:cl,text:d>0?'▲ ':'▼ '})]:[]),`${d>0?'+':d<0?'−':''}${num(Math.abs(d))}（${(Math.abs(d)/c.prev*100).toFixed(1)}%）`])]),
+      f('买走',`${num(c.v)} 个`),f('最后还剩',`${num(c.left)} 个`),ma('ma5','5 根均价','--s1'),ma('ma10','10 根均价','--rest'));
+  }
+  function off(){cross.setAttribute('visibility','hidden');hideTip();cursor=null;quote(lastBar)}
+  function at(k,my){
+    const c=bars[k];cursor=k;const Y=my==null?y(c.c):my,inP=Y>=Tp&&Y<=Tp+PH;cx.setAttribute('x1',c.x);cx.setAttribute('x2',c.x);cy.setAttribute('y1',Y);cy.setAttribute('y2',Y);cy.setAttribute('visibility',inP?'inherit':'hidden');
+    cp.replaceChildren(...(inP?[flag(Y,num(Math.round(y1-(Y-Tp)/PH*(y1-y0))),'var(--ink)')]:[]));
+    const X=Math.min(W-R-42,Math.max(L+42,c.x));ct.replaceChildren(sv('rect',{x:X-42,y:HT-22,width:84,height:20,rx:4,style:'fill:var(--ink)'}),sv('text',{x:X,y:HT-8,'text-anchor':'middle',style:'fill:var(--card)'},when(c.t)));
+    cross.setAttribute('visibility','visible');quote(c);
+  }
+  const hit=e=>{const r=svg.getBoundingClientRect(),X=(e.clientX-r.left)/r.width*W;let k=0;bars.forEach((c,j)=>{if(Math.abs(c.x-X)<Math.abs(bars[k].x-X))k=j});at(k,(e.clientY-r.top)/r.height*HT)};
+  svg.onpointerdown=e=>{if(room){drag={x:e.clientX,pan:state.pan};svg.setPointerCapture(e.pointerId)}hit(e)};
+  svg.onpointermove=e=>{if(drag){const p=Math.min(room,Math.max(0,drag.pan+Math.round((e.clientX-drag.x)/slot)));if(p!==state.pan){state.pan=p;cursor=null;chart()}return}hit(e)};
+  svg.onpointerup=svg.onpointercancel=()=>{drag=null};
+  svg.onpointerleave=e=>{if(e.pointerType==='mouse'&&!drag)off()};svg.onblur=off;
+  svg.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;e.preventDefault();const k=(cursor??n-(d>0?1:0))+d*(e.shiftKey?10:1);
+    if(k<0&&state.pan<room){state.pan=Math.min(room,state.pan+10);chart()(Math.max(0,k+10));return}
+    if(k>=n&&state.pan>0){const m=Math.min(10,state.pan);state.pan-=m;chart()(Math.max(0,k-m));return}
+    at(Math.min(n-1,Math.max(0,k)))};
+  off();
+  return k=>at(Math.min(n-1,k));                     // 翻页以后接着停在同一根上
+}
 function draw(){
   const name=state.name,b=book(name),from=startOf(state.hours),idx=[];for(let i=from;i<N;i++)if(b[i])idx.push(i);
   const lows=idx.map(i=>b[i][0]),now=lows[lows.length-1],lo=Math.min(...lows),hi=Math.max(...lows);
@@ -231,42 +335,7 @@ function draw(){
   const T4=[[`${when(T[idx[idx.length-1]])} 最低价`,`${num(now)} 分`,`还剩 ${num(b[idx[idx.length-1]][1])} 个`],['这段时间的最低价',lo===hi?`${num(lo)} 分`:`${num(lo)}～${num(hi)} 分`,lo===hi?'一直没变':'最便宜和最贵的时候'],
     ['这个价算便宜吗',dear>=.6?'偏便宜':cheap>=.6?'偏贵':same>.95?'没变过':'不高不低',dear>=cheap?`${Math.round(dear*100)}% 的时间比这贵`:`${Math.round(cheap*100)}% 的时间比这便宜`],['最低价变了几次',`降 ${down}，涨 ${up}`,'只数这段时间']];
   $('tiles').replaceChildren(...T4.map(([a,v,c])=>{const t=el('div',{class:'tile'},[el('span',{text:a}),el('b',{text:v}),el('span',{text:c})]);return t}));
-  $('ctitle').textContent=`${name}（${D.g[name]}）最便宜的两单`;
-
-  const svg=$('chart'),W=Math.max(300,svg.clientWidth||svg.parentNode.clientWidth-36),HT=330,L=54,Rr=14,Tp=14,Bt=30;
-  svg.setAttribute('viewBox',`0 0 ${W} ${HT}`);svg.setAttribute('height',HT);svg.setAttribute('aria-label',`${name}最低价从 ${lows[0]} 分到 ${now} 分，最低 ${lo}，最高 ${hi}`);
-  const sales=D.own.filter(o=>o[0]===name&&o[7]!=null&&o[6]+o[7]>=T[from]);
-  const seconds=idx.filter(i=>b[i].length>2&&b[i][2]<=hi*1.2).map(i=>b[i][2]);
-  let y0=Math.min(lo,...sales.map(o=>o[1])),y1=Math.max(hi,...seconds,...sales.map(o=>o[1]));const pad=Math.max(1,(y1-y0)*.08);y0=Math.max(0,y0-pad);y1+=pad;
-  const x=t=>L+(t-T[from])/(T[N-1]-T[from])*(W-L-Rr),y=v=>Tp+(y1-v)/(y1-y0)*(HT-Tp-Bt);
-  const g=[];
-  const clip=sv('clipPath',{id:'plot'});clip.append(sv('rect',{x:L,y:Tp-6,width:W-L-Rr+7,height:HT-Tp-Bt+6}));g.push(clip);
-  for(let i=from+1;i<N;i++)if(T[i]-T[i-1]>GAP){const a=x(T[i-1]),z=x(T[i]);g.push(sv('rect',{x:a,y:Tp,width:z-a,height:HT-Tp-Bt,style:'fill:var(--gap)'}));if(z-a>44)g.push(sv('text',{x:(a+z)/2,y:Tp+16,'text-anchor':'middle'},'没盯'))}
-  for(const v of nice(y0,y1,5)){g.push(sv('line',{x1:L,x2:W-Rr,y1:y(v),y2:y(v),style:'stroke:var(--grid)'}));g.push(sv('text',{x:L-8,y:y(v)+4,'text-anchor':'end'},num(v)))}
-  const total=T[N-1]-T[from],step=(total>2880?12:total>1440?6:4)*(W<560?2:1)*60;
-  for(let t=Math.ceil(T[from]/step)*step;t<=T[N-1];t+=step){const c=clock(t);if(x(t)>W-26)continue;g.push(sv('line',{x1:x(t),x2:x(t),y1:HT-Bt,y2:HT-Bt+5,style:'stroke:var(--base)'}));g.push(sv('text',{x:x(t),y:HT-9,'text-anchor':'middle'},c.h===0?`${c.M}-${two(c.D)}`:`${two(c.h)}:00`))}
-  g.push(sv('line',{x1:L,x2:W-Rr,y1:HT-Bt,y2:HT-Bt,style:'stroke:var(--base)'}));
-  const path=k=>{let d='',p=-1,py;for(const i of idx){const v=b[i][k];if(v==null||v>y1){p=-1;continue}const X=x(T[i]).toFixed(1),Y=y(v).toFixed(1);d+=p<0||T[i]-T[p]>GAP?`M${X} ${Y}`:(Y===py?`H${X}`:`H${X}V${Y}`);p=i;py=Y}return d};
-  g.push(sv('path',{d:path(2),'clip-path':'url(#plot)',style:'fill:none;stroke:var(--rest);stroke-width:1.5;opacity:.75'}));
-  g.push(sv('path',{d:path(0),'clip-path':'url(#plot)',style:'fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round'}));
-  const cross=sv('line',{y1:Tp,y2:HT-Bt,style:'stroke:var(--ink2);stroke-width:1',visibility:'hidden'}),dot=sv('circle',{r:5,style:'fill:var(--s1);stroke:var(--card);stroke-width:2',visibility:'hidden'});
-  const hit=sv('rect',{x:L,y:0,width:W-L-Rr,height:HT-Bt,fill:'transparent'});
-  g.push(cross,dot,hit);
-  for(const o of sales){const X=x(o[6]+o[7]),Y=y(o[1]),c=sv('circle',{cx:X,cy:Y,r:5,style:'fill:var(--sale);stroke:var(--card);stroke-width:2'}),h=sv('circle',{cx:X,cy:Y,r:13,fill:'transparent'});
-    h.addEventListener('pointerenter',e=>{off();showTip(e.clientX,e.clientY,[{key:key('--sale',1),b:`${num(o[1])} 分 × ${o[2]}`,t:'我卖掉的'},{t:`${when(o[6])} 挂的，${o[7]<1?'下一次看就没了':span(o[7])+'后卖完'}`}])});h.addEventListener('pointerleave',hideTip);g.push(c,h)}
-  svg.replaceChildren(...g);
-  const lg=[[ 'k-line','--s1','最便宜的一单'],['k-line','--rest','第二便宜的一单']];if(sales.length)lg.push(['k-dot','--sale','我卖掉的']);if(T.some((t,i)=>i>from&&t-T[i-1]>GAP))lg.push(['k-box','--gap','没盯的时候']);
-  $('clegend').replaceChildren(...lg.map(([c,v,t])=>{const i=el('i',{class:c});i.style.background=`var(${v})`;return el('span',{},[i,t])}));
-
-  function off(){cross.setAttribute('visibility','hidden');dot.setAttribute('visibility','hidden');hideTip();cursor=null}
-  function at(k,cx,cy){
-    const i=idx[k],q=b[i],X=x(T[i]);cursor=k;cross.setAttribute('x1',X);cross.setAttribute('x2',X);cross.setAttribute('visibility','visible');dot.setAttribute('cx',X);dot.setAttribute('cy',y(q[0]));dot.setAttribute('visibility','visible');
-    const r=svg.getBoundingClientRect();
-    showTip(cx??r.left+X/W*r.width,cy??r.top+y(q[0]),[{t:when(T[i])},{key:key('--s1'),b:`${num(q[0])} 分`,t:`剩 ${num(q[1])} 个`},...(q.length>2?[{key:key('--rest'),b:`${num(q[2])} 分`,t:`剩 ${num(q[3])} 个`}]:[{t:'没有第二单'}])]);
-  }
-  hit.onpointermove=e=>{const r=svg.getBoundingClientRect(),t=T[from]+((e.clientX-r.left)/r.width*W-L)/(W-L-Rr)*(T[N-1]-T[from]);let a=0,z=idx.length-1;while(z-a>1){const m=a+z>>1;T[idx[m]]<=t?a=m:z=m}at(Math.abs(T[idx[a]]-t)<=Math.abs(T[idx[z]]-t)?a:z,e.clientX,e.clientY)};
-  hit.onpointerleave=off;svg.onblur=off;
-  svg.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;e.preventDefault();const k=Math.min(idx.length-1,Math.max(0,(cursor??idx.length-(d>0?1:0))+d*(e.shiftKey?20:1)));at(k)};
+  chart();
 
   const ch=[];for(const r of D.q[name])if(r[0]>=from||D.q[name].some(z=>z[0]>r[0]&&z[0]>from))ch.push(r);
   const inR=ch.filter(r=>r[0]>=from).reverse(),cut=inR.slice(0,state.shown);
@@ -316,7 +385,7 @@ function csv(){
   for(let i=0;i<N;i++)for(const n of Object.keys(D.q)){const v=book(n)[i];if(v){const c=clock(T[i]);out.push([`${D.base[0]}-${two(c.M)}-${two(c.D)} ${two(c.h)}:${two(c.m)}`,q(n),D.g[n],v[0],v[1],v[2]??'',v[3]??''].join(','))}}
   const a=el('a',{download:'称号报价.csv'});a.href=URL.createObjectURL(new Blob(['\ufeff'+out.join('\r\n')],{type:'text/csv'}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2e3);
 }
-function refresh(resetPrice){state.shown=40;if(resetPrice){const b=book(state.name);let i=N-1;while(!b[i])i--;$('price').value=Math.max(1,b[i][0]-1)}draw();verdict()}
+function refresh(resetPrice){state.shown=40;state.pan=0;if(resetPrice){const b=book(state.name);let i=N-1;while(!b[i])i--;$('price').value=Math.max(1,b[i][0]-1)}draw();verdict()}
 
 $('asof').textContent=`看了 ${num(N)} 次行情，${Object.keys(D.q).length} 种称号，${when(T[0])} 到 ${when(T[N-1])}，北京时间。再往后的价这里没有`;
 for(const g of ['SSR','SR','R','N']){const o=el('optgroup',{label:g});Object.keys(D.q).filter(n=>D.g[n]===g).forEach(n=>o.append(el('option',{value:n,text:n})));$('name').append(o)}
